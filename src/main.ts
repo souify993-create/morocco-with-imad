@@ -234,7 +234,7 @@ const translations = {
 };
 const whatsappUrl = "https://wa.me/212601026828";
 const freeAdviceUrl = "https://wa.me/212601026828?text=" + encodeURIComponent("Hello Imad, I would like to ask you for free travel advice about Morocco.");
-const siteUrl = "https://morocco-with-imad-npz564.v2.appdeploy.ai/";
+const siteUrl = "https://morocco-with-imad.pages.dev/";
 let currentLanguage = localStorage.getItem('mwi-language') || 'en';
 
 
@@ -399,3 +399,13 @@ function render() {
 
 if (!translations[currentLanguage]) currentLanguage = 'en';
 render();
+
+
+// Register the service worker so visitors can install the site and reopen its app shell.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((error) => {
+      console.warn('Service worker registration failed:', error);
+    });
+  });
+}
