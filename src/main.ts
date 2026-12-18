@@ -280,15 +280,23 @@ async function loadGalleryPhotos() {
     const response = await fetch('/gallery/gallery.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('Gallery list unavailable');
     const photos = await response.json();
-    if (!Array.isArray(photos) || photos.length === 0) return;
-    grid.innerHTML = photos.map((photo) => {
-      const src = String(photo.src || '');
-      const alt = String(photo.alt || 'Morocco travel photo');
-      const caption = String(photo.caption || '');
-      if (!src.startsWith('/gallery/') || src.includes('..')) return '';
-      return '<figure class="gallery-photo"><img src="' + src + '" alt="' + alt + '" loading="lazy"><figcaption>' + caption + '</figcaption></figure>';
-    }).join('');
-    if (count) count.textContent = photos.length + ' photos';
+    if (!Array.isArray(photos)) return;
+    const validPhotos = photos.filter((photo) => typeof photo.src === "string" && photo.src.startsWith("/gallery/") && !photo.src.includes(".."));
+    grid.replaceChildren();
+    validPhotos.forEach((photo) => {
+      const figure = document.createElement('figure');
+      figure.className = 'gallery-photo';
+      const img = document.createElement('img');
+      img.src = photo.src;
+      img.alt = String(photo.alt || 'Morocco travel photo');
+      img.loading = 'lazy';
+      const caption = document.createElement('figcaption');
+      caption.textContent = String(photo.caption || '');
+      figure.append(img, caption);
+      grid.append(figure);
+    });
+    if (validPhotos.length === 0) grid.innerHTML = '<div class="gallery-empty"><span class="gallery-empty-mark">✦</span><strong>Morocco in pictures</strong><p>Photos will appear here as they are added to the gallery.</p></div>';
+    if (count) count.textContent = validPhotos.length + ' photos';
   } catch (error) { console.warn('Could not load gallery photos:', error); }
 }
 
@@ -359,7 +367,7 @@ function render() {
           </div>
 
           <aside class="right-column" id="about">
-            <section class="gallery-card" id="about">
+            <section class="gallery-card">
               <div class="gallery-heading">
                 <div>
                   <span class="gallery-kicker">MOROCCO · THROUGH THE LENS</span>
