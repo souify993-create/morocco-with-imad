@@ -129,6 +129,13 @@ button, select { font: inherit; }
 .gallery-support { margin-top: 15px; }
 .banner-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 .install-button { min-height: 36px; padding: 0 16px; border: 1px solid rgba(255,255,255,.48); border-radius: 22px; color: #fff; background: rgba(255,255,255,.09); font-size: 11px; font-weight: 600; cursor: pointer; }
+.header-install { min-height: 31px; padding: 0 12px; border-color: rgba(220,190,132,.75); color: #f4dfb7; background: rgba(220,190,132,.12); font-size: 10px; }
+.support-panel { margin-top: 17px; padding: 15px 14px; border: 1px solid #286b65; border-radius: 12px; background: linear-gradient(135deg, #164c4b 0%, #236b62 100%); box-shadow: 0 8px 20px rgba(20,75,70,.18); }
+.support-panel .card-support-title { color: #f2dfb7; font-size: 11px; letter-spacing: 1px; }
+.support-panel .card-support-links { gap: 11px; margin-top: 12px; }
+.support-panel .support-link { min-height: 43px; padding: 8px 15px; gap: 9px; border: 1px solid rgba(255,255,255,.72); border-radius: 24px; color: #244b48; background: #fffaf0; font-size: 12px; font-weight: 700; box-shadow: 0 3px 8px rgba(0,0,0,.12); }
+.support-panel .support-icon { width: 28px; height: 28px; flex: 0 0 28px; }
+
 .install-button:focus-visible { outline: 2px solid #e0b76b; outline-offset: 3px; }
 
 .qr-card { min-height: 264px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -140,9 +147,9 @@ button, select { font: inherit; }
 .bottom-banner {
   min-height: 104px; margin-top: 14px; padding: 14px 17px; display: flex;
   align-items: center; justify-content: space-between; color: #fff;
-  background: linear-gradient(105deg, #172638, #344b5c); border-radius: 14px 14px 0 0;
+  background: linear-gradient(112deg, #174f4b 0%, #28766a 58%, #9a8154 140%); border: 1px solid rgba(220,190,132,.35); border-radius: 14px 14px 0 0;
 }
-.bottom-banner h2 { margin: 0 0 4px; font: 600 17px 'Playfair Display', Georgia, serif; }
+.bottom-banner h2 { margin: 0 0 4px; color: #fff2d8; font: 600 17px 'Playfair Display', Georgia, serif; }
 .bottom-banner p { max-width: 900px; margin: 0 0 11px; color: #e0e4e6; font-size: 11px; line-height: 1.6; }
 .banner-button { min-height: 36px; padding: 0 22px; font-size: 11px; box-shadow: 0 5px 14px rgba(0,0,0,.16); }
 .support-links { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
@@ -164,6 +171,7 @@ button, select { font: inherit; }
   .desktop-nav { display: none; position: absolute; z-index: 30; top: 62px; left: 0; right: 0; padding: 12px 18px; background: #172638; }
   .desktop-nav.nav-open { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
   .header-actions { gap: 5px; }
+  .header-install { min-height: 29px; padding: 0 9px; font-size: 9px; white-space: nowrap; }
   .language-select { font-size: 10px; }
   .agency-button:not(.banner-button) { display: none; }
   .banner-button { display: inline-flex; }
@@ -191,6 +199,9 @@ button, select { font: inherit; }
   .qr-card { display: none; }
   .bottom-banner { min-height: 104px; margin-top: 0; padding: 14px 15px; border-radius: 0; }
   .support-links { flex-wrap: wrap; }
+  .support-panel { margin-top: 15px; padding: 14px 12px; }
+  .support-panel .support-link { min-height: 42px; padding: 7px 13px; }
+  .support-panel .support-icon { width: 27px; height: 27px; flex-basis: 27px; }
   .bottom-banner h2 { font-size: 16px; }
   .bottom-banner p { max-width: 255px; line-height: 1.5; }
   .banner-actions { gap: 7px; }
