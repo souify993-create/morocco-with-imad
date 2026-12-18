@@ -239,7 +239,8 @@ let currentLanguage = localStorage.getItem('mwi-language') || 'en';
 
 
 const socialPlatforms = [
-  { key: 'facebook', icon: 'facebook' },
+  { key: 'facebook', icon: 'facebook', href: 'https://www.facebook.com/share/1AJMtzf9zK/' },
+  { key: 'trip', icon: 'tripadvisor', href: 'https://www.tripadvisor.com/Profile/Guide11902226998' },
   { key: 'instagram', icon: 'instagram' },
   { key: 'tiktok', icon: 'tiktok' },
   { key: 'reddit', icon: 'reddit' },
@@ -264,11 +265,11 @@ function brandIcon(name) {
 
 function renderSocialLinks() {
   return socialPlatforms.map((platform) => `
-    <div class="social-link" aria-label="${translations[currentLanguage][platform.key]}">
+    <a class="social-link ${platform.href ? '' : 'social-link-disabled'}" href="${platform.href || '#'}" ${platform.href ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'} aria-label="${translations[currentLanguage][platform.key]}">
       <span class="social-icon">${brandIcon(platform.icon)}</span>
       <span class="social-name">${translations[currentLanguage][platform.key]}</span>
       <span class="social-action">View profile</span>
-    </div>
+    </a>
   `).join('');
 }
 
@@ -358,6 +359,29 @@ async function loadGalleryPhotos() {
   if (count) count.textContent = photos.length + ' photos';
 }
 
+let heroSlideTimer = null;
+function startHeroSlideshow() {
+  if (heroSlideTimer) clearInterval(heroSlideTimer);
+  const heroImage = document.querySelector('.hero-image');
+  if (!heroImage) return;
+  const slides = [
+    { src: 'https://images.unsplash.com/photo-1761585447654-46b892168fd8?auto=format&fit=crop&w=1600&q=85', alt: 'Passenger van travelling on a scenic mountain road' },
+    { src: 'https://images.unsplash.com/photo-1601548994922-d68e38896a2d?auto=format&fit=crop&w=1600&q=85', alt: 'Compact passenger van for private travel' },
+    { src: 'https://images.unsplash.com/photo-1533116503071-39e69ebf687a?auto=format&fit=crop&w=1600&q=85', alt: 'Medium-sized van ready for a road trip' }
+  ];
+  slides.forEach((slide) => { const preload = new Image(); preload.src = slide.src; });
+  let active = 0;
+  heroSlideTimer = setInterval(() => {
+    active = (active + 1) % slides.length;
+    heroImage.classList.add('hero-image-fading');
+    window.setTimeout(() => {
+      heroImage.src = slides[active].src;
+      heroImage.alt = slides[active].alt;
+      heroImage.classList.remove('hero-image-fading');
+    }, 420);
+  }, 5600);
+}
+
 window.deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); window.deferredInstallPrompt = event; });
 window.addEventListener('appinstalled', () => { window.deferredInstallPrompt = null; const button = document.querySelector('#install-button'); if (button) button.textContent = 'Installed'; });
@@ -385,7 +409,7 @@ function render() {
           </select>
           <button type="button" class="install-button header-install" id="install-button">Install</button>
           <a class="agency-button" href="${whatsappUrl}" target="_blank" rel="noopener">${t.book}</a>
-          <button class="menu-button" id="menu-button" aria-label="Open menu">☰</button>
+          <button class="menu-button" id="menu-button" aria-label="Open navigation menu" aria-expanded="false">⋮</button>
         </div>
       </header>
 
@@ -393,7 +417,7 @@ function render() {
         <div class="layout" id="home">
           <div class="left-column">
             <section class="hero" id="gallery">
-              <img class="hero-image" src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1400&q=85" alt="Tourist passenger van beside the coast">
+              <img class="hero-image" src="https://images.unsplash.com/photo-1761585447654-46b892168fd8?auto=format&fit=crop&w=1600&q=85" alt="Passenger van travelling on a scenic mountain road">
               <div class="hero-shade"></div>
               <div class="hero-content">
                 <h1>${t.hero}</h1>
@@ -411,7 +435,7 @@ function render() {
                   <span class="platform-info"><b>${t.google}</b><small><span class="mini-stars">★★★★★</span> 4.9</small></span>
                   <span class="view-link">${t.view} <i>›</i></span>
                 </a>
-                <a class="review-platform" href="${whatsappUrl}" target="_blank" rel="noopener">
+                <a class="review-platform" href="https://www.tripadvisor.com/Profile/Guide11902226998" target="_blank" rel="noopener noreferrer">
                   <span class="platform-logo svg-logo trip-logo">${brandIcon("tripadvisor")}</span>
                   <span class="platform-info"><b>${t.trip}</b><small><span class="mini-stars">★★★★★</span> 5.0</small></span>
                   <span class="view-link">${t.view} <i>›</i></span>
@@ -439,7 +463,10 @@ function render() {
                 <div class="gallery-empty"><span class="gallery-empty-mark">✦</span><strong>Morocco in pictures</strong><p>Photos will appear here as they are added to the gallery.</p></div>
               </div>
               <div class="card-support gallery-support support-panel">
-                <span class="card-support-title">Support Imad</span>
+                <div class="support-heading">
+                  <span class="support-heart" aria-hidden="true">✦</span>
+                  <div><span class="card-support-title">Support Imad</span><p>Help keep the journeys and local stories coming.</p></div>
+                </div>
                 <div class="support-links card-support-links">
                   <a class="support-link kofi-link" href="https://ko-fi.com/imadvan" target="_blank" rel="noopener noreferrer" aria-label="Support Imad on Ko-fi"><span class="support-icon">${brandIcon("kofi")}</span><span>Ko-fi</span></a>
                   <a class="support-link patreon-link" href="https://www.patreon.com/cw/MoroccoWithIMAD" target="_blank" rel="noopener noreferrer" aria-label="Patreon"><span class="support-icon">${brandIcon("patreon")}</span><span>Patreon</span></a>
@@ -466,16 +493,11 @@ function render() {
       </main>
 
       <footer class="footer"><span>Imad Travel Driver</span><span>Safe journeys. Brighter memories.</span></footer>
-      <nav class="mobile-nav">
-        <a href="#home"><span>⌂</span><small>${t.home}</small></a>
-        <a href="#reviews"><span>☆</span><small>${t.reviews}</small></a>
-        <a href="#gallery"><span>▧</span><small>${t.gallery}</small></a>
-        <a href="#about"><span>♙</span><small>${t.about}</small></a>
-      </nav>
     </div>
   `;
 
   loadGalleryPhotos();
+  startHeroSlideshow();
 
   const installButton = document.querySelector('#install-button');
   installButton?.addEventListener('click', async () => {
@@ -498,9 +520,16 @@ function render() {
     render();
   });
 
-  document.querySelector('#menu-button')?.addEventListener('click', () => {
-    document.querySelector('.desktop-nav')?.classList.toggle('nav-open');
+  const menuButton = document.querySelector('#menu-button');
+  menuButton?.addEventListener('click', () => {
+    const nav = document.querySelector('.desktop-nav');
+    const isOpen = nav?.classList.toggle('nav-open') || false;
+    menuButton.setAttribute('aria-expanded', String(isOpen));
   });
+  document.querySelectorAll('.desktop-nav a').forEach((link) => link.addEventListener('click', () => {
+    document.querySelector('.desktop-nav')?.classList.remove('nav-open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+  }));
 }
 
 if (!translations[currentLanguage]) currentLanguage = 'en';
