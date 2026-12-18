@@ -272,6 +272,30 @@ function renderSocialLinks() {
   `).join('');
 }
 
+async function loadGalleryPhotos() {
+  const grid = document.querySelector('#gallery-grid');
+  const count = document.querySelector('#gallery-count');
+  if (!grid) return;
+  try {
+    const response = await fetch('/gallery/gallery.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Gallery list unavailable');
+    const photos = await response.json();
+    if (!Array.isArray(photos) || photos.length === 0) return;
+    grid.innerHTML = photos.map((photo) => {
+      const src = String(photo.src || '');
+      const alt = String(photo.alt || 'Morocco travel photo');
+      const caption = String(photo.caption || '');
+      if (!src.startsWith('/gallery/') || src.includes('..')) return '';
+      return '<figure class="gallery-photo"><img src="' + src + '" alt="' + alt + '" loading="lazy"><figcaption>' + caption + '</figcaption></figure>';
+    }).join('');
+    if (count) count.textContent = photos.length + ' photos';
+  } catch (error) { console.warn('Could not load gallery photos:', error); }
+}
+
+window.deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); window.deferredInstallPrompt = event; });
+window.addEventListener('appinstalled', () => { window.deferredInstallPrompt = null; const button = document.querySelector('#install-button'); if (button) button.textContent = 'Installed'; });
+
 function render() {
   const t = translations[currentLanguage];
   document.documentElement.lang = currentLanguage;
@@ -335,23 +359,23 @@ function render() {
           </div>
 
           <aside class="right-column" id="about">
-            <section class="driver-card">
-              <div class="driver-card-topline">MOROCCO · PERSONAL DRIVER</div>
-              <div class="profile-icon"><span>MI</span></div>
-              <h2>${t.trusted}</h2>
-              <strong>${t.years}</strong>
-              <div class="agency-line">${t.agency}</div>
-              <p>${t.description}</p>
-              <ul>
-                <li><span class="feature-icon">✓</span><span>${t.safe}</span></li>
-                <li><span class="feature-icon">✓</span><span>${t.flex}</span></li>
-                <li><span class="feature-icon">✓</span><span>${t.local}</span></li>
-              </ul>
-              <div class="card-support">
+            <section class="gallery-card" id="about">
+              <div class="gallery-heading">
+                <div>
+                  <span class="gallery-kicker">MOROCCO · THROUGH THE LENS</span>
+                  <h2>${t.gallery}</h2>
+                  <p>Moments, places and journeys across Morocco.</p>
+                </div>
+                <span class="gallery-count" id="gallery-count">0 photos</span>
+              </div>
+              <div class="gallery-grid" id="gallery-grid">
+                <div class="gallery-empty"><span class="gallery-empty-mark">✦</span><strong>Morocco in pictures</strong><p>Photos will appear here as they are added to the gallery.</p></div>
+              </div>
+              <div class="card-support gallery-support">
                 <span class="card-support-title">Support Imad</span>
                 <div class="support-links card-support-links">
-                  <a class="support-link kofi-link" href="https://ko-fi.com" target="_blank" rel="noopener" aria-label="Ko-fi official website"><span class="support-icon">${brandIcon("kofi")}</span><span>Ko-fi</span></a>
-                  <a class="support-link patreon-link" href="https://www.patreon.com" target="_blank" rel="noopener" aria-label="Patreon official website"><span class="support-icon">${brandIcon("patreon")}</span><span>Patreon</span></a>
+                  <a class="support-link kofi-link" href="https://ko-fi.com/imadvan" target="_blank" rel="noopener noreferrer" aria-label="Support Imad on Ko-fi"><span class="support-icon">${brandIcon("kofi")}</span><span>Ko-fi</span></a>
+                  <a class="support-link patreon-link" href="https://www.patreon.com" target="_blank" rel="noopener noreferrer" aria-label="Patreon"><span class="support-icon">${brandIcon("patreon")}</span><span>Patreon</span></a>
                 </div>
               </div>
             </section>
@@ -368,7 +392,7 @@ function render() {
           <div>
             <h2>${t.ready}</h2>
             <p>${t.bottom}</p>
-            <a href="${freeAdviceUrl}" target="_blank" rel="noopener" class="agency-button banner-button">Ask Imad</a>
+            <div class="banner-actions"><button type="button" class="install-button" id="install-button">Install App</button><a href="${freeAdviceUrl}" target="_blank" rel="noopener" class="agency-button banner-button">Ask Imad</a></div>
           </div>
           <span class="palm-decoration">♣</span>
         </section>
@@ -383,6 +407,21 @@ function render() {
       </nav>
     </div>
   `;
+
+  loadGalleryPhotos();
+
+  const installButton = document.querySelector('#install-button');
+  installButton?.addEventListener('click', async () => {
+    if (window.deferredInstallPrompt) {
+      window.deferredInstallPrompt.prompt();
+      await window.deferredInstallPrompt.userChoice;
+      window.deferredInstallPrompt = null;
+    } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+      alert('To install: tap Share in Safari, then choose Add to Home Screen.');
+    } else {
+      alert('To install: open your browser menu (⋮) and choose Install app or Add to Home screen.');
+    }
+  });
 
   const select = document.querySelector('#language');
   select.value = currentLanguage;
