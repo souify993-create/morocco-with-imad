@@ -276,28 +276,45 @@ async function loadGalleryPhotos() {
   const grid = document.querySelector('#gallery-grid');
   const count = document.querySelector('#gallery-count');
   if (!grid) return;
+  const baseNames = ["a","b","c","d","e","f","g","h","j","k","l","m","n"];
+  const extensions = ["jpg","jpeg","png","webp","JPG","JPEG","PNG","WEBP"];
+  const uploadedPhotos = await Promise.all(baseNames.map(async (name) => {
+    for (const extension of extensions) {
+      const src = "/gallery/" + name + "." + extension;
+      try {
+        const response = await fetch(src, { method: 'HEAD', cache: 'no-store' });
+        if (response.ok) return { src, alt: "Morocco travel photo " + name, caption: "" };
+      } catch (_) {}
+    }
+    return null;
+  }));
+  const photos = uploadedPhotos.filter(Boolean);
   try {
     const response = await fetch('/gallery/gallery.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Gallery list unavailable');
-    const photos = await response.json();
-    if (!Array.isArray(photos)) return;
-    const validPhotos = photos.filter((photo) => typeof photo.src === "string" && photo.src.startsWith("/gallery/") && !photo.src.includes(".."));
-    grid.replaceChildren();
-    validPhotos.forEach((photo) => {
-      const figure = document.createElement('figure');
-      figure.className = 'gallery-photo';
-      const img = document.createElement('img');
-      img.src = photo.src;
-      img.alt = String(photo.alt || 'Morocco travel photo');
-      img.loading = 'lazy';
-      const caption = document.createElement('figcaption');
-      caption.textContent = String(photo.caption || '');
-      figure.append(img, caption);
-      grid.append(figure);
-    });
-    if (validPhotos.length === 0) grid.innerHTML = '<div class="gallery-empty"><span class="gallery-empty-mark">✦</span><strong>Morocco in pictures</strong><p>Photos will appear here as they are added to the gallery.</p></div>';
-    if (count) count.textContent = validPhotos.length + ' photos';
-  } catch (error) { console.warn('Could not load gallery photos:', error); }
+    if (response.ok) {
+      const listed = await response.json();
+      if (Array.isArray(listed)) {
+        listed.forEach((photo) => {
+          if (photo && typeof photo.src === "string" && photo.src.startsWith("/gallery/") && !photo.src.includes("..") && !photos.some((item) => item.src === photo.src)) photos.push(photo);
+        });
+      }
+    }
+  } catch (_) {}
+  grid.replaceChildren();
+  photos.forEach((photo) => {
+    const figure = document.createElement('figure');
+    figure.className = 'gallery-photo';
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = String(photo.alt || 'Morocco travel photo');
+    img.loading = 'lazy';
+    const caption = document.createElement('figcaption');
+    caption.textContent = String(photo.caption || '');
+    figure.append(img, caption);
+    grid.append(figure);
+  });
+  if (photos.length === 0) grid.innerHTML = '<div class="gallery-empty"><span class="gallery-empty-mark">✦</span><strong>Morocco in pictures</strong><p>Upload a.jpg, b.jpg, c.jpg… to public/gallery and they will appear here automatically.</p></div>';
+  if (count) count.textContent = photos.length + ' photos';
 }
 
 window.deferredInstallPrompt = null;
@@ -325,6 +342,7 @@ function render() {
             <option value="en">EN</option><option value="fr">FR</option><option value="he">HE</option>
             <option value="es">ES</option><option value="nl">NL</option><option value="zh">中文</option><option value="de">DE</option>
           </select>
+          <button type="button" class="install-button header-install" id="install-button">Install</button>
           <a class="agency-button" href="${whatsappUrl}" target="_blank" rel="noopener">${t.book}</a>
           <button class="menu-button" id="menu-button" aria-label="Open menu">☰</button>
         </div>
@@ -379,11 +397,11 @@ function render() {
               <div class="gallery-grid" id="gallery-grid">
                 <div class="gallery-empty"><span class="gallery-empty-mark">✦</span><strong>Morocco in pictures</strong><p>Photos will appear here as they are added to the gallery.</p></div>
               </div>
-              <div class="card-support gallery-support">
+              <div class="card-support gallery-support support-panel">
                 <span class="card-support-title">Support Imad</span>
                 <div class="support-links card-support-links">
                   <a class="support-link kofi-link" href="https://ko-fi.com/imadvan" target="_blank" rel="noopener noreferrer" aria-label="Support Imad on Ko-fi"><span class="support-icon">${brandIcon("kofi")}</span><span>Ko-fi</span></a>
-                  <a class="support-link patreon-link" href="https://www.patreon.com" target="_blank" rel="noopener noreferrer" aria-label="Patreon"><span class="support-icon">${brandIcon("patreon")}</span><span>Patreon</span></a>
+                  <a class="support-link patreon-link" href="https://www.patreon.com/cw/MoroccoWithIMAD" target="_blank" rel="noopener noreferrer" aria-label="Patreon"><span class="support-icon">${brandIcon("patreon")}</span><span>Patreon</span></a>
                 </div>
               </div>
             </section>
@@ -400,7 +418,7 @@ function render() {
           <div>
             <h2>${t.ready}</h2>
             <p>${t.bottom}</p>
-            <div class="banner-actions"><button type="button" class="install-button" id="install-button">Install App</button><a href="${freeAdviceUrl}" target="_blank" rel="noopener" class="agency-button banner-button">Ask Imad</a></div>
+            <div class="banner-actions"><a href="${freeAdviceUrl}" target="_blank" rel="noopener" class="agency-button banner-button">Ask Imad</a></div>
           </div>
           <span class="palm-decoration">♣</span>
         </section>
