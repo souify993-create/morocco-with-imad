@@ -119,6 +119,14 @@ button, select { font: inherit; }
 .gallery-heading p { margin: 0; color: #69737a; font-size: 10px; line-height: 1.5; }
 .gallery-count { flex: 0 0 auto; margin-top: 5px; padding: 5px 8px; border-radius: 20px; color: #715b35; background: #eee5d4; font-size: 8px; font-weight: 700; }
 .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.gallery-grid.is-carousel { display: flex; gap: 0; width: 100%; transform: translateX(0); transition: transform .55s cubic-bezier(.22,.75,.25,1); touch-action: pan-y; }
+.gallery-grid.is-carousel .gallery-photo { flex: 0 0 100%; width: 100%; }
+.gallery-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0 2px; }
+.gallery-arrow { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #d9cfbd; border-radius: 50%; color: #26394a; background: #fffefa; font-size: 22px; line-height: 1; cursor: pointer; }
+.gallery-arrow:disabled { opacity: .35; cursor: default; }
+.gallery-dots { display: flex; align-items: center; justify-content: center; gap: 6px; max-width: min(62vw, 260px); overflow-x: auto; padding: 5px 2px; }
+.gallery-dot { width: 7px; height: 7px; flex: 0 0 7px; padding: 0; border: 0; border-radius: 50%; background: #c9c1b3; cursor: pointer; }
+.gallery-dot.active { width: 19px; flex-basis: 19px; border-radius: 8px; background: #24766b; }
 .gallery-photo { min-width: 0; margin: 0; overflow: hidden; border-radius: 10px; background: #e9e3d8; }
 .gallery-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .gallery-photo figcaption { padding: 7px 8px; color: #425260; font-size: 9px; line-height: 1.4; }
