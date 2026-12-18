@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Desktop layout matches the supplied reference",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "dark header and centered navigation",
+      "large left hero image",
+      "right driver profile card",
+      "review summary below hero",
+      "Google and Tripadvisor review tiles",
+      "social platform grid",
+      "right QR card",
+      "full-width bottom call-to-action"
+    ],
+    "description": "Checks the exact visual hierarchy and section order shown in the reference image.",
+    "steps": [
+      "Open the homepage on desktop",
+      "Compare the header, two-column content, review cards, social grid, QR panel and bottom banner with the reference"
+    ],
+    "expected": "The desktop page uses the same two-column dashboard composition and section order as the reference, without additional content sections."
+  },
+  {
+    "name": "Mobile layout matches the supplied reference",
+    "viewport": "mobile",
+    "covers": [
+      "compact dark mobile header",
+      "full-width hero image",
+      "review summary cards",
+      "two-column social links",
+      "bottom agency CTA",
+      "fixed four-item bottom navigation"
+    ],
+    "description": "Checks the mobile arrangement shown in the reference phone mockup.",
+    "steps": [
+      "Open the homepage at a mobile viewport",
+      "Inspect the hero, reviews, social tiles, agency CTA and bottom navigation"
+    ],
+    "expected": "Mobile content follows the reference order and keeps the fixed four-item bottom navigation."
+  },
+  {
+    "name": "Seven language choices work",
+    "viewport": "mobile",
+    "covers": [
+      "English",
+      "French",
+      "Hebrew right-to-left",
+      "Spanish",
+      "Dutch",
+      "Chinese",
+      "German",
+      "language preference persistence"
+    ],
+    "description": "Checks all requested languages and RTL layout for Hebrew.",
+    "steps": [
+      "Choose Chinese and confirm the page text changes",
+      "Choose German and confirm the page text changes",
+      "Choose Hebrew and confirm right-to-left direction"
+    ],
+    "expected": "All seven languages are selectable, translated labels update, and Hebrew switches to RTL."
+  },
+  {
+    "name": "Brand logos are displayed as actual brand marks",
+    "viewport": "desktop",
+    "covers": [
+      "official Google logo asset",
+      "official Tripadvisor logo asset",
+      "Facebook Instagram TikTok Reddit and Quora brand marks"
+    ],
+    "description": "Checks that brand marks use actual logo artwork rather than emoji or improvised text glyphs.",
+    "steps": [
+      "Inspect Google and Tripadvisor review tiles",
+      "Inspect each social platform tile"
+    ],
+    "expected": "The platform tiles render their matching Simple Icons SVG brand assets."
+  }
+]
