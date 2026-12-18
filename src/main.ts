@@ -368,9 +368,9 @@ function startHeroSlideshow() {
   const heroImage = document.querySelector('.hero-image');
   if (!heroImage) return;
   const slides = [
-    { src: 'https://images.unsplash.com/photo-1761585447654-46b892168fd8?auto=format&fit=crop&w=1600&q=85', alt: 'Passenger van travelling on a scenic mountain road' },
-    { src: 'https://images.unsplash.com/photo-1601548994922-d68e38896a2d?auto=format&fit=crop&w=1600&q=85', alt: 'Compact passenger van for private travel' },
-    { src: 'https://images.unsplash.com/photo-1533116503071-39e69ebf687a?auto=format&fit=crop&w=1600&q=85', alt: 'Medium-sized van ready for a road trip' }
+    { src: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/2b/6b/49/minivan-8-seats.jpg?h=900&s=1&w=1200', alt: 'Small tourist minivan for a private group transfer' },
+    { src: 'https://irp-cdn.multiscreensite.com/0a74e014/dms3rep/multi/18.jpg', alt: 'Medium tourist minibus for group excursions in Morocco' },
+    { src: 'https://www.hofstaetter.eu/fileadmin/_processed_/6/4/csm_Hofstaetter_Reisebus_30Sitzer_a29d37d66b.jpg', alt: 'Large 30-seat tourist coach for group tours' }
   ];
   slides.forEach((slide) => { const preload = new Image(); preload.src = slide.src; });
   let active = 0;
@@ -420,7 +420,7 @@ function render() {
         <div class="layout" id="home">
           <div class="left-column">
             <section class="hero" id="gallery">
-              <img class="hero-image" src="https://images.unsplash.com/photo-1761585447654-46b892168fd8?auto=format&fit=crop&w=1600&q=85" alt="Passenger van travelling on a scenic mountain road">
+              <img class="hero-image" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/2b/6b/49/minivan-8-seats.jpg?h=900&s=1&w=1200" alt="Small tourist minivan for a private group transfer">
               <div class="hero-shade"></div>
               <div class="hero-content">
                 <h1>${t.hero}</h1>
