@@ -301,6 +301,8 @@ async function loadGalleryPhotos() {
     }
   } catch (_) {}
   grid.replaceChildren();
+  const oldControls = grid.parentElement.querySelector('.gallery-carousel-controls');
+  if (oldControls) oldControls.remove();
   photos.forEach((photo) => {
     const figure = document.createElement('figure');
     figure.className = 'gallery-photo';
@@ -313,7 +315,46 @@ async function loadGalleryPhotos() {
     figure.append(img, caption);
     grid.append(figure);
   });
-  if (photos.length === 0) grid.innerHTML = '<div class="gallery-empty"><span class="gallery-empty-mark">✦</span><strong>Morocco in pictures</strong><p>Upload a.jpg, b.jpg, c.jpg… to public/gallery and they will appear here automatically.</p></div>';
+  if (photos.length === 0) {
+    grid.innerHTML = '<div class="gallery-empty"><span class="gallery-empty-mark">✦</span><strong>Morocco in pictures</strong><p>Upload a.jpg, b.jpg, c.jpg… to public/gallery and they will appear here automatically.</p></div>';
+  } else if (photos.length > 1) {
+    grid.classList.add('is-carousel');
+    const controls = document.createElement('div');
+    controls.className = 'gallery-carousel-controls';
+    controls.innerHTML = '<button type="button" class="gallery-arrow gallery-prev" aria-label="Previous photo">‹</button><div class="gallery-dots" aria-label="Choose a photo"></div><button type="button" class="gallery-arrow gallery-next" aria-label="Next photo">›</button>';
+    grid.after(controls);
+    const dots = controls.querySelector('.gallery-dots');
+    let activeIndex = 0;
+    const updateCarousel = () => {
+      grid.style.transform = 'translateX(-' + (activeIndex * 100) + '%)';
+      dots.querySelectorAll('button').forEach((dot, index) => {
+        dot.classList.toggle('active', index === activeIndex);
+        dot.setAttribute('aria-current', index === activeIndex ? 'true' : 'false');
+      });
+      controls.querySelector('.gallery-prev').disabled = activeIndex === 0;
+      controls.querySelector('.gallery-next').disabled = activeIndex === photos.length - 1;
+    };
+    photos.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'gallery-dot';
+      dot.setAttribute('aria-label', 'Show photo ' + (index + 1));
+      dot.addEventListener('click', () => { activeIndex = index; updateCarousel(); });
+      dots.append(dot);
+    });
+    controls.querySelector('.gallery-prev').addEventListener('click', () => { activeIndex = Math.max(0, activeIndex - 1); updateCarousel(); });
+    controls.querySelector('.gallery-next').addEventListener('click', () => { activeIndex = Math.min(photos.length - 1, activeIndex + 1); updateCarousel(); });
+    let touchStartX = 0;
+    grid.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+    grid.addEventListener('touchend', (event) => {
+      const delta = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(delta) > 45) {
+        activeIndex = Math.max(0, Math.min(photos.length - 1, activeIndex + (delta < 0 ? 1 : -1)));
+        updateCarousel();
+      }
+    }, { passive: true });
+    updateCarousel();
+  }
   if (count) count.textContent = photos.length + ' photos';
 }
 
