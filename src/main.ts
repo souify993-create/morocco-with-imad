@@ -240,11 +240,10 @@ let currentLanguage = localStorage.getItem('mwi-language') || 'en';
 
 const socialPlatforms = [
   { key: 'facebook', icon: 'facebook', href: 'https://www.facebook.com/share/1AJMtzf9zK/' },
-  { key: 'trip', icon: 'tripadvisor', href: 'https://www.tripadvisor.com/Profile/Guide11902226998' },
   { key: 'instagram', icon: 'instagram' },
   { key: 'tiktok', icon: 'tiktok' },
-  { key: 'reddit', icon: 'reddit' },
-  { key: 'communities', icon: 'reddit' },
+  { key: 'reddit', icon: 'reddit', href: 'https://www.reddit.com/u/touristVIP/s/o4DP9ckLvd' },
+  { key: 'rednote', label: 'Rednote', icon: 'rednote', href: 'https://xhslink.com/m/8M8SlEGe4F8' },
   { key: 'quora', icon: 'quora' }
 ];
 
@@ -256,6 +255,7 @@ function brandIcon(name) {
     instagram: '<svg viewBox="0 0 32 32" role="img" aria-label="Instagram"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FFB13D"/><stop offset=".48" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#ig)"/><rect x="8" y="8" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="16" r="4" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="23" cy="9.5" r="1.5" fill="#fff"/></svg>',
     tiktok: '<svg viewBox="0 0 32 32" role="img" aria-label="TikTok"><path fill="#25F4EE" d="M19 3h5c.2 3.3 2 5.4 5 6v5c-2.2 0-4.2-.7-6-2v10.1c0 5.2-3.8 8.9-9 8.9-4.7 0-8-3.4-8-7.8 0-5.2 4.3-8.7 10-8.1v5.2c-2.8-.7-4.7.5-4.7 2.8 0 1.5 1.2 2.6 2.8 2.6 2 0 3.4-1.4 3.4-3.8V3Z"/><path fill="#FE2C55" d="M17 1h5c.2 3.3 2 5.4 5 6v5c-2.2 0-4.2-.7-6-2v10.1c0 5.2-3.8 8.9-9 8.9-1.8 0-3.4-.5-4.7-1.4 1.1.4 2.2.6 3.4.6 5.2 0 9-3.7 9-8.9V9.2c1.8 1.3 3.8 2 6 2V8.5c-2.9-.6-4.8-2.6-5-5.5h-3.7V1Z"/><path fill="#111" d="M17 2h5c.2 3.3 2 5.4 5 6v3c-2.2 0-4.2-.7-6-2v10.1c0 5.2-3.8 8.9-9 8.9-1.3 0-2.5-.3-3.5-.8-1.1-1.2-1.7-2.8-1.7-4.6 0-5.2 4.3-8.7 10-8.1v5.2c-2.8-.7-4.7.5-4.7 2.8 0 .4.1.8.2 1.1 2.2.2 3.7-1.3 3.7-3.8V2Z"/></svg>',
     reddit: '<svg viewBox="0 0 32 32" role="img" aria-label="Reddit"><circle cx="16" cy="16" r="16" fill="#FF4500"/><path fill="#fff" d="m22.5 13.1 2.3-2.2a2.4 2.4 0 1 0-1.2-1.1l-2.8 1.4a12 12 0 0 0-4.8-1l1-4 3 .7a2 2 0 1 0 .3-1.4l-4-1-1.4 5.6a12 12 0 0 0-5.2 1.4l-2.8-1.5a2.4 2.4 0 1 0-.7 1.3l2.2 2.2a6.5 6.5 0 0 0-2 4.6c0 4 4.3 7.2 9.6 7.2s9.6-3.2 9.6-7.2a6.5 6.5 0 0 0-2.1-5Zm-12 4.2a1.6 1.6 0 1 1 3.2 0 1.6 1.6 0 0 1-3.2 0Zm9.5 4.1a6.3 6.3 0 0 1-8 0 .7.7 0 0 1 1-1 4.9 4.9 0 0 0 6 0 .7.7 0 1 1 1 1Zm-.7-2.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Z"/></svg>',
+    rednote: '<svg viewBox="0 0 32 32" role="img" aria-label="Rednote"><rect width="32" height="32" rx="8" fill="#E53945"/><path d="M8 8h16v16H8z" fill="none" stroke="#fff" stroke-width="1.8" rx="2"/><path d="M11 13h10M11 17h7M11 21h10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
     quora: '<svg viewBox="0 0 32 32" role="img" aria-label="Quora"><rect width="32" height="32" rx="6" fill="#B92B27"/><path fill="#fff" d="M15.6 5.5c-6 0-10 4.5-10 10.6s4 10.5 10 10.5c2.4 0 4.5-.7 6.1-2l2 2.5h4.1l-4-4.8c1.2-1.7 1.9-3.8 1.9-6.2 0-6.1-4-10.6-10.1-10.6Zm0 3.3c3.5 0 5.6 2.9 5.6 7.3 0 1.1-.1 2.1-.4 3l-2.4-2.9h-4.1l4.3 5.2c-.8 1.3-1.8 2-3 2-3.5 0-5.6-2.9-5.6-7.3s2.1-7.3 5.6-7.3Z"/></svg>',
     kofi: '<svg viewBox="0 0 32 32" role="img" aria-label="Ko-fi"><rect width="32" height="32" rx="8" fill="#13C3FF"/><path fill="#fff" d="M7 9h16v11a5 5 0 0 1-5 5h-6a5 5 0 0 1-5-5V9Zm16 3h2a3 3 0 0 1 0 6h-2v-3h2v-1h-2v-2Z"/><path fill="#FF5E5B" d="M15 13.2c1.8-2.2 5.2.2 0 4.4-5.2-4.2-1.8-6.6 0-4.4Z"/></svg>',
     patreon: '<svg viewBox="0 0 32 32" role="img" aria-label="Patreon"><rect width="32" height="32" rx="8" fill="#FF424D"/><circle cx="19" cy="11" r="6" fill="#fff"/><path fill="#fff" d="M6 5h4v22H6z"/></svg>'
@@ -264,13 +264,16 @@ function brandIcon(name) {
 }
 
 function renderSocialLinks() {
-  return socialPlatforms.map((platform) => `
-    <a class="social-link ${platform.href ? '' : 'social-link-disabled'}" href="${platform.href || '#'}" ${platform.href ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'} aria-label="${translations[currentLanguage][platform.key]}">
+  return socialPlatforms.map((platform) => {
+    const label = platform.label || translations[currentLanguage][platform.key] || platform.key;
+    return `
+    <a class="social-link ${platform.href ? '' : 'social-link-disabled'}" href="${platform.href || '#'}" ${platform.href ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'} aria-label="${label}">
       <span class="social-icon">${brandIcon(platform.icon)}</span>
-      <span class="social-name">${translations[currentLanguage][platform.key]}</span>
+      <span class="social-name">${label}</span>
       <span class="social-action">View profile</span>
     </a>
-  `).join('');
+  `;
+  }).join('');
 }
 
 async function loadGalleryPhotos() {
