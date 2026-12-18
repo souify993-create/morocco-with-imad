@@ -431,7 +431,7 @@ function render() {
               <div class="panel-heading">${t.review}</div>
               <div class="rating-line"><strong>4.9 / 5</strong><span class="stars">★★★★★</span><small>${t.count}</small></div>
               <div class="review-platforms">
-                <a class="review-platform" href="${whatsappUrl}" target="_blank" rel="noopener">
+                <a class="review-platform" href="https://www.google.com/search?q=Tourist+VIP&stick=H4sIAAAAAAAA_-NgU1IxqDBKTU5Ntkw2tTRJNjI3TE6zAgqlWFpYJBkkJaZZWpgapy1i5Q7JLy3KLC5RCPMMAAAd_w6JNgAAAA&hl=en&mat=CbHxce0e3vJ6ElQB88OiL4vL30HA6R61zlQHaWd5z9yqovcK3-1eQZKG7ZcDFYfdD4PBLxlUWWjlQPDvPbNPbeJZR1MartZxUnVEfnuh12CvesLo5SJ6XDLURc8ouDU&authuser=0&ved=1t:350944" target="_blank" rel="noopener noreferrer">
                   <span class="platform-logo svg-logo">${brandIcon("google")}</span>
                   <span class="platform-info"><b>${t.google}</b><small><span class="mini-stars">★★★★★</span> 4.9</small></span>
                   <span class="view-link">${t.view} <i>›</i></span>
