@@ -370,7 +370,7 @@ function startHeroSlideshow() {
   const slides = [
     { src: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/2b/6b/49/minivan-8-seats.jpg?h=900&s=1&w=1200', alt: 'Small tourist minivan for a private group transfer' },
     { src: 'https://irp-cdn.multiscreensite.com/0a74e014/dms3rep/multi/18.jpg', alt: 'Medium tourist minibus for group excursions in Morocco' },
-    { src: 'https://www.hofstaetter.eu/fileadmin/_processed_/6/4/csm_Hofstaetter_Reisebus_30Sitzer_a29d37d66b.jpg', alt: 'Large 30-seat tourist coach for group tours' }
+    { src: 'https://daimlerbuses-mbngw.scene7.com/is/image/daimlerbusesmbngw/s-cc-hd-safety-EB31272%3A4x3?dpr=off&ts=1773915936095', alt: 'Modern Setra ComfortClass touring coach on a scenic coastal route' }
   ];
   slides.forEach((slide) => { const preload = new Image(); preload.src = slide.src; });
   let active = 0;
@@ -424,8 +424,6 @@ function render() {
               <div class="hero-shade"></div>
               <div class="hero-content">
                 <h1>${t.hero}</h1>
-                <p>${t.sub}</p>
-                <div class="hero-points"><span>♧ ${t.safe}</span><span>⌖ ${t.local}</span><span>✧ ${t.agency}</span></div>
               </div>
             </section>
 
